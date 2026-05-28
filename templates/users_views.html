@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>users</title>
+</head>
+
+<body style="background-color:whitesmoke">
+<h1 style="background-color:darkcyan;text-align:center;margin:auto;color:#8df8bb;font-family: sans-serif;padding:20px">Foydalanuvchilar ro'yxati</h1>
+
+<table class="styled-table">
+    <thead>
+        <tr>
+            <th>№</th>
+            <th>Ism</th>
+            <th>Familiya</th>
+            <th>Email</th>
+            <th>Kompaniya</th>
+            <th>Telefon raqam</th>
+            <th>Mavjudligi</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ forloop.counter }}</td>
+            <td>{{ user.first_name }}</td>
+            <td>{{ user.last_name }}</td>
+            <td>{{ user.email }}</td>
+            <td>{{ user.company }}</td>
+            <td>{{ user.phone }}</td>
+            <td>{{ user.exist }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<a href="/" class="button">main</a>
+</body>
+</html>
